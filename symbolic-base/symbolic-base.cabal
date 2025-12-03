@@ -112,6 +112,9 @@ common options-exe
 
 library
     import: options
+    extra-lib-dirs:
+      ${pkgroot}/rust-wrapper/target/release/
+      
     exposed-modules:
       ZkFold.Algebra.Class
       ZkFold.Algebra.Field
