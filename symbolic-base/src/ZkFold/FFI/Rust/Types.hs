@@ -11,8 +11,15 @@ import GHC.Generics
 import GHC.IO (unsafePerformIO)
 import GHC.Natural (Natural)
 import Prelude
+import Paths_symbolic_base
 
 import ZkFold.Control.Conditional
+
+pathToRustWrapper :: IO (FilePath, FilePath)
+pathToRustWrapper = do
+  fpStat <- getDataFileName "rust-wrapper/target/release/librust_wrapper_stat.a"
+  fpDyn <- getDataFileName "rust-wrapper/target/release/librust_wrapper_dyn.so"
+  pure (fpStat, fpDyn) 
 
 type FCString = ForeignPtr CChar
 

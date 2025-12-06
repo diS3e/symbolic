@@ -1,7 +1,7 @@
 cabal-version:      3.0
 
 name:               symbolic-base
-version:            0.1.0.0
+version:            0.1.0.1
 tested-with:        GHC == 9.12.2
 synopsis:           ZkFold Symbolic compiler and zero-knowledge proof protocols
 homepage:           https://zkfold.io/
@@ -112,8 +112,6 @@ common options-exe
 
 library
     import: options
-    extra-lib-dirs:
-      ${pkgroot}/rust-wrapper/target/release/
       
     exposed-modules:
       ZkFold.Algebra.Class
