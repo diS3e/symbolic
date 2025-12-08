@@ -93,7 +93,7 @@ main = defaultMainWithHooks hooks
           lbi <- addExtraLibDirs [path] <$> confHook simpleUserHooks (addDataFiles [defaultRustOuputPath </> staticLibName, defaultRustOuputPath </> dynamicLibName <.> dynExt] args) flags
                     
           let instDirs = absoluteInstallDirs (packageDescription $ fst args) lbi NoCopyDest
-          pure $ addExtraLibDirs [datadir instDirs </> defaultRustOuputPath </> defaultRustOuputPath] lbi   
+          pure $ addExtraLibDirs [datadir instDirs </> defaultRustOuputPath] lbi   
       , preBuild = \args flags -> do
           return (Just $ emptyBuildInfo {extraLibs = ["rust_wrapper_stat"]}, [])
       , preReg = \args flags -> do
